@@ -229,18 +229,6 @@ fun CalmCastApp(pipStateHolder: androidx.compose.runtime.MutableState<Boolean>, 
             }
     }
 
-    LaunchedEffect(Unit) {
-        snapshotFlow { viewModel.isFetchingLatestEpisodes.value }
-            .collect { isFetching ->
-                if (isFetching) {
-                    scope.launch {
-                        snackbarHostState.showSnackbar("Fetching latest episodes")
-                    }
-                }
-            }
-    }
-
-
     if (isInPiP.value && viewModel.currentEpisode.value != null) {
         PictureInPictureContent(
             podcast = viewModel.currentPodcastDetails.value?.podcast,
